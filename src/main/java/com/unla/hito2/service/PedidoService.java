@@ -55,6 +55,8 @@ public class PedidoService {
     public PedidoDtoResponse altaPedido(PedidoDtoRequest dto, String username) {
 
         validarEmpleadoActivo(username);
+
+
         if (dto.getDetalles() == null || dto.getDetalles().isEmpty()) {
             throw new IllegalArgumentException("El pedido debe contener al menos un detalle");
         }
@@ -63,6 +65,8 @@ public class PedidoService {
                 .orElseThrow(() -> {
                     return new IllegalArgumentException("Unidad de venta no econtrada");
                 });
+
+        validarEmpleadoAsignadoUnidad(username, unidadDeVenta.getId());
         if (!unidadDeVenta.isCajaAbierta()) {
             throw new IllegalStateException(
                     "No se puede crear un pedido porque la caja está cerrada.");
@@ -126,7 +130,7 @@ public class PedidoService {
 
             // aca mas adelante podemos poner validaciones de stock si las piden
             if (!plato.isActivo()) {
-                throw new RuntimeException(
+                throw new IllegalStateException(
                         "El plato con id --> " + plato.getId() + " no se puede vender porque esta inactivo");
             }
 
@@ -287,6 +291,13 @@ public class PedidoService {
                     "El empleado está inactivo y no puede crear pedidos.");
         }
     }
+    private void validarEmpleadoAsignadoUnidad(String username, Long idUnidad) {
+    if (!staffRepository.existsByUsuario_UsernameAndUnidadDeVenta_Id(
+            username, idUnidad)) {
+        throw new AccessDeniedException(
+                "El empleado no está asignado a esta unidad de venta.");
+    }
+}
 
     private List<PlatoPedidoDto> platosToDto(Set<Plato> platos) {
         List<PlatoPedidoDto> platosDto = new ArrayList<>();
