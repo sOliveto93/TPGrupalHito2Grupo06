@@ -11,7 +11,7 @@
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Lombok](https://img.shields.io/badge/Lombok-BC4521?style=for-the-badge)
 ![OpenPDF](https://img.shields.io/badge/OpenPDF-1.3.30-CC0000?style=for-the-badge)
-![Swagger](https://img.shields.io/badge/Swagger_UI-OpenAPI_3-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
+
 ---
 
 ## Descripción
@@ -31,13 +31,6 @@
 - Recuperación de contraseña mediante enlace temporal enviado por correo.
 - Cambio de contraseña desde el perfil del usuario.
 - Edición de datos personales para responsables y staff.
-
-### API REST (Hito 3)
-- Documentación interactiva y pruebas de endpoints con Swagger UI (`/swagger-ui.html`).
-- Gestión y búsqueda de festivales (`POST /api/festivales`, `PUT /api/festivales/{id}`, `GET /api/festivales/buscar`) con validaciones de negocio y manejo de errores en formato JSON.
-- Alta y filtrado avanzado de platos (`POST /api/platos`, `GET /api/platos/buscar`) por nombre, rango de precios, unidad de venta y estado activo.
-- Consulta de personal con filtros dinámicos (`GET /api/staff`).
-- Registro de pedidos vía API REST (`POST /api/pedidos-rest`).
 
 ### Festivales y unidades de venta
 - Visualización de los festivales disponibles en la página de inicio.
@@ -100,7 +93,7 @@
 | Reportes PDF | OpenPDF |
 | Correo electrónico | Spring Mail (SMTP Gmail) |
 | Contenedores | Docker + Docker Compose |
-| Documentación API | Springdoc OpenAPI / Swagger UI |
+
 ---
 
 ## Estructura del proyecto
@@ -286,22 +279,13 @@ La aplicación usa `spring.jpa.hibernate.ddl-auto=create-drop` y carga automáti
 | 25 | Filtrar empleado activo(https://github.com/sOliveto93/TPGrupalHito2Grupo06/pull/33) | Matías Torres de Lima |
 ---
 
-## Endpoints API REST implementados (Hito 3)
-
-| N.º | Recurso / Endpoint | Operaciones | Integrante |
-|:---:|--------------------|-------------|------------|
-| 1 | **Festivales** (`/api/festivales`) | `POST`, `PUT /{id}`, `GET /buscar` (DTOs y manejo de errores JSON)(https://github.com/sOliveto93/TPGrupalHito2Grupo06/pull/38) | Patricio Anrrique |
-| 2 | **Platos** (`/api/platos`) | `POST`, `GET /buscar` (filtros por nombre, precio, unidad y estado)(https://github.com/sOliveto93/TPGrupalHito2Grupo06/pull/39) | Matías Torres de Lima |
-| 3 | **Staff** (`/api/staff`) | `GET` (consulta de empleados con filtros opcionales)(https://github.com/sOliveto93/TPGrupalHito2Grupo06/pull/40) | Sebastián Oliveto |
-| 4 | **Pedidos** (`/api/pedidos-rest`) | `POST` (registro de pedidos con DTO request/response)(https://github.com/sOliveto93/TPGrupalHito2Grupo06/pull/40) | Sebastián Oliveto |
-
 ## 👥 Integrantes
 
-| Integrante | Casos de uso (Hito 2) | Endpoints API REST (Hito 3) | Participación |
-|------------|:---------------------:|:---------------------------:|---------------|
-| **Patricio Anrrique** | 1 – 8 | Festivales | Festivales, unidades de venta, empleados, liquidaciones, perfil, modo oscuro y API REST de festivales. |
-| **Sebastián Oliveto** | 9 – 20 | Staff y Pedidos | Pedidos, caja, reportes, rankings, rentabilidad, tickets PDF y API REST de staff y pedidos. |
-| **Matías Torres de Lima** | 21 – 25 | Platos | Platos, perfil de usuario, cambio/recuperación de contraseña y API REST de platos. |
+| Integrante | Casos de uso | Participación |
+|------------|:------------:|---------------|
+| **Patricio Anrrique** | 1 – 8 | Festivales, unidades de venta, empleados, liquidaciones, perfil y modo oscuro. |
+| **Sebastián Oliveto** | 9 – 20 | Pedidos, caja, reportes, rankings, rentabilidad y tickets PDF. |
+| **Matías Torres de Lima** | 21 – 25 | Platos, perfil de usuario, cambio y recuperación de contraseña. |
 
 ---
 

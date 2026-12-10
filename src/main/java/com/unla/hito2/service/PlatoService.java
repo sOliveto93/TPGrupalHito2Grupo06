@@ -8,7 +8,6 @@ import com.unla.hito2.repository.PlatoRepository;
 import jakarta.transaction.Transactional;
 
 import java.util.List;
-import java.math.BigDecimal;
 
 import org.springframework.stereotype.Service;
 
@@ -83,27 +82,4 @@ public class PlatoService {
         plato.setActivo(estado);
         platoRepository.save(plato);
     }
-
-    @Transactional
-    public List<Plato> buscarPorCriterios(
-            String nombre,
-            BigDecimal precioMin,
-            BigDecimal precioMax,
-            Long unidadVentaId,
-            Boolean activo) {
-
-        if (precioMin != null && precioMax != null
-                && precioMin.compareTo(precioMax) > 0) {
-            throw new IllegalArgumentException(
-                    "El precio mínimo no puede ser mayor que el precio máximo");
-        }
-
-        String nombreFiltro = (nombre != null && !nombre.trim().isEmpty())
-                ? nombre.trim()
-                : null;
-
-        return platoRepository.buscarPorCriterios(
-                nombreFiltro, precioMin, precioMax, unidadVentaId, activo);
-    }
-
 }
