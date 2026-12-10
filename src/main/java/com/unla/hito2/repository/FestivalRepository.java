@@ -1,8 +1,8 @@
 package com.unla.hito2.repository;
 
-import com.unla.hito2.Enum.Temporada;
 import com.unla.hito2.entity.Costos;
 import com.unla.hito2.entity.Festival;
+import com.unla.hito2.entity.Pedido;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -42,23 +42,5 @@ public interface FestivalRepository extends JpaRepository<Festival, Long> {
 
         @Query("SELECT f.costos FROM Festival f WHERE f.id = :idFestival")
         Costos findCostosByFestivalId(@Param("idFestival") Long idFestival);
-
-        boolean existsByCostos_IdAndIdNot(Long costosId, Long id);
-
-        // Búsqueda multicriterio para API REST (temporada exacta, filtros opcionales)
-        @Query("""
-                        SELECT DISTINCT f
-                        FROM Festival f
-                        LEFT JOIN FETCH f.costos
-                        WHERE (:nombre IS NULL OR LOWER(f.nombre) LIKE LOWER(CONCAT('%', :nombre, '%')))
-                        AND (:temporada IS NULL OR f.temporada = :temporada)
-                        AND (:fechaDesde IS NULL OR f.fechaFin >= :fechaDesde)
-                        AND (:fechaHasta IS NULL OR f.fechaInicio <= :fechaHasta)
-                        ORDER BY f.fechaInicio ASC
-                        """)
-        List<Festival> buscarPorCriterios(@Param("nombre") String nombre,
-                        @Param("temporada") Temporada temporada,
-                        @Param("fechaDesde") LocalDate fechaDesde,
-                        @Param("fechaHasta") LocalDate fechaHasta);
 
 }

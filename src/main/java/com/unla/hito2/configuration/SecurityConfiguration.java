@@ -40,7 +40,6 @@ public class SecurityConfiguration {
 							"/recuperar-contrasenia",
 							"/recuperar-contrasenia/**"
 					).permitAll();
-					auth.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/api/**").permitAll();
 					auth.anyRequest().authenticated();
 				})
 				.formLogin(form -> form
